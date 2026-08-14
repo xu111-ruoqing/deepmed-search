@@ -23,6 +23,15 @@
 
 > **⚠️ 开发提示：** 本项目正在积极开发中，部分功能可能不完整或将来会有变更。
 
+> ## 🌿 TCM 团队开发入口
+>
+> 本仓库是 `hint-lab/deepmed-search` 的团队开发 fork。
+>
+> - 第一次参与项目：请先阅读 [TEAM_README.md](./TEAM_README.md)
+> - 查看 TCM 架构及 A–F 详细分工：请阅读 [DIV.md](./DIV.md)
+>
+> 团队成员只向 `xu111-ruoqing/deepmed-search` 推送代码，不直接向 HinT Lab 上游仓库推送。
+
 ## 📖 项目简介
 
 DeepMed Search 是一个全面的 AI 驱动医学研究平台，基于 Next.js 构建，通过智能界面提供统一的多种搜索能力访问。它结合了网页搜索、大语言模型、知识库管理和自主研究代理，加速医学文献发现和研究工作流程。
@@ -68,14 +77,30 @@ DeepMed Search 是一个全面的 AI 驱动医学研究平台，基于 Next.js �
 - **Next.js 15.2.4**
 - Docker 和 Docker Compose
 - Git
+- Yarn 1.22.22
+
+Windows 用户建议安装 Docker Desktop，并启用 WSL 2 后端和 Linux 容器模式。使用 WSL 2 时，可以直接执行下方的 macOS / Linux 命令。
 
 ### 1. 克隆与设置
 
+#### macOS / Linux / WSL 2
+
 ```bash
-git clone https://github.com/hint-lab/deepmed-search.git
+git clone https://github.com/xu111-ruoqing/deepmed-search.git
 cd deepmed-search
-npm install
+git switch develop
+yarn install --frozen-lockfile
 cp .env.example .env.local
+```
+
+#### Windows PowerShell
+
+```powershell
+git clone https://github.com/xu111-ruoqing/deepmed-search.git
+Set-Location deepmed-search
+git switch develop
+yarn.cmd install --frozen-lockfile
+Copy-Item .env.example .env.local
 ```
 
 ### 2. 配置环境
@@ -94,33 +119,87 @@ REDIS_URL="redis://localhost:6379"
 
 ### 3. 启动服务
 
+#### macOS / Linux / WSL 2
+
 ```bash
 # 启动所有基础设施服务
-docker-compose up -d
+docker compose up -d
 
 # 运行数据库迁移
-npx prisma migrate dev
+yarn prisma migrate dev
 
 # 创建测试用户
-npm run create:user
+yarn create:user
+```
+
+#### Windows PowerShell
+
+```powershell
+docker compose up -d
+yarn.cmd prisma migrate dev
+yarn.cmd create:user
 ```
 
 ### 4. 启动应用
 
+#### macOS / Linux / WSL 2
+
 ```bash
 # 终端 1：启动 Web 应用
-npm run dev
+yarn dev
 
 # 终端 2：启动队列 Worker（文档处理和研究必需）
-npm run build:worker
+yarn build:worker
 node dist/index.cjs
+```
+
+#### Windows PowerShell
+
+当前 `dev` 脚本使用类 Unix 的环境变量语法；在原生 PowerShell 中请使用下面的命令：
+
+```powershell
+# 终端 1：启动 Web 应用
+$env:NODE_ENV = "development"
+yarn.cmd run next dev --turbopack
+
+# 终端 2：启动队列 Worker
+yarn.cmd build:worker
+node .\dist\index.cjs
 ```
 
 访问 **http://localhost:3000** 并使用以下账号登录：
 - 邮箱：`test@example.com`
 - 密码：`password123`
 
-### 5. 配置您的 API 密钥
+### 5. 编译和运行生产版本
+
+#### macOS / Linux / WSL 2
+
+```bash
+yarn build
+yarn build:worker
+
+# 终端 1
+yarn start
+
+# 终端 2
+node dist/index.cjs
+```
+
+#### Windows PowerShell
+
+```powershell
+yarn.cmd build
+yarn.cmd build:worker
+
+# 终端 1
+yarn.cmd start
+
+# 终端 2
+node .\dist\index.cjs
+```
+
+### 6. 配置您的 API 密钥
 
 登录后，访问设置页面配置您的个人 API 密钥：
 - `/settings/llm` - LLM 提供商（OpenAI、DeepSeek、Google）
