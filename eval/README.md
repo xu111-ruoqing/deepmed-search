@@ -42,7 +42,7 @@ Windows PowerShell 使用：
 yarn.cmd install --frozen-lockfile
 ```
 
-评测运行器使用项目已有的 `tsup` 编译；测试命令沿用仓库已有的 `npx tsx` 方式，不修改依赖锁。
+评测脚本通过 `npx` 调用固定版本的 `tsx` 直接运行，不需要先执行 `tsup` 构建，也不修改项目依赖锁。第一次运行时如果本机没有缓存，`npx` 会自动下载一次。
 
 ## 快速检查
 
