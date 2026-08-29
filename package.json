@@ -18,7 +18,7 @@
     "start": "next start",
     "create:user": "npx tsx src/scripts/create-test-user.ts",
     "build:worker": "tsup src/worker/index.ts --format cjs --platform=node --tsconfig tsconfig.worker.json --out-dir dist --clean",
-    "eval:build": "tsup eval/src/runner.ts eval/src/generate-adversarial.ts --format esm --platform=node --target node20 --out-dir eval/dist --clean",
+    "eval:build": "node node_modules/tsup/dist/cli-default.js eval/src/runner.ts eval/src/generate-adversarial.ts --format esm --platform=node --target node20 --out-dir eval/dist --clean",
     "eval:run": "yarn eval:build && node eval/dist/runner.js --config eval/configs/baseline.json",
     "eval:adversarial": "yarn eval:build && node eval/dist/generate-adversarial.js --input eval/datasets/sample.jsonl --output eval/datasets/generated/adversarial.jsonl",
     "eval:test": "npx tsx --test eval/tests/metrics.test.ts"
