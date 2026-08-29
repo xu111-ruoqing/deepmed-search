@@ -1,0 +1,10 @@
+{
+  "datasetName": "DeepMed TCM 评测接口样例集",
+  "version": "0.1.0-draft",
+  "status": "draft",
+  "caseCount": 10,
+  "approvedCaseCount": 0,
+  "frozenAt": null,
+  "containsRealPatientData": false,
+  "description": "纯虚构、非医学用途的接口样例。只用于检查脚本、字段和报告流程，不得作为项目正式实验结果。"
+}

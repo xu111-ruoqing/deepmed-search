@@ -18,3 +18,8 @@
 **/dist/**/**/**
 **/dist/**/**/**/**
 **/dist/**/**/**/**/**
+/eval/results/*
+!/eval/results/.gitkeep
+/eval/datasets/generated/*
+!/eval/datasets/generated/.gitkeep
+/eval/dist-tests/

@@ -1,0 +1,22 @@
+{
+  "experimentName": "tcm-adaptive-pipeline",
+  "datasetPath": "eval/datasets/sample.jsonl",
+  "predictionsPath": "eval/fixtures/mock-output.jsonl",
+  "outputDir": "eval/results",
+  "kValues": [1, 3, 5, 10],
+  "datasetManifestPath": "eval/datasets/manifest.json",
+  "pipeline": {
+    "name": "adaptive_pipeline",
+    "model": "not-decided",
+    "temperature": 0,
+    "topK": 5,
+    "candidateK": 20,
+    "chunkSize": 500,
+    "chunkOverlap": 50,
+    "embeddingModel": "not-decided",
+    "rerank": true,
+    "debate": true,
+    "neo4j": true
+  },
+  "notes": "完整流程配置模板；对应模块接入前不要作为正式结果使用"
+}
