@@ -16,6 +16,10 @@
     "postinstall": "prisma generate",
     "lint": "next lint",
     "start": "next start",
+    "dev:tcm": "node scripts/dev-tcm.mjs",
+    "dev:tcm:web": "NODE_ENV=development next dev --turbopack -p 20020",
+    "dev:tcm:api": "node services/tcm-api/server.mjs",
+    "test:tcm": "node --test services/tcm-api/tests/*.test.mjs",
     "create:user": "npx tsx src/scripts/create-test-user.ts",
     "build:worker": "tsup src/worker/index.ts --format cjs --platform=node --tsconfig tsconfig.worker.json --out-dir dist --clean"
   },

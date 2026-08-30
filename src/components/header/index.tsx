@@ -34,6 +34,19 @@ type NavItem = {
 };
 
 export default function Header() {
+    const pathname = usePathname();
+
+    // `/tcm` is deliberately direct-URL only in pipeline v0.1. Keeping the
+    // product header out also prevents authenticated navigation from implying
+    // that this temporary workspace is a released DeepMed module.
+    if (pathname?.startsWith('/tcm')) {
+        return null;
+    }
+
+    return <AuthenticatedHeader />;
+}
+
+function AuthenticatedHeader() {
     const { t } = useTranslate('nav');
     const session = useSession();
     const pathname = usePathname();
